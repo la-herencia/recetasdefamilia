@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Herencia | Prepizzas Caseras - Recetas de Familia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (rústica/editorial), Caveat (manuscrita como los flyers) y Plus Jakarta Sans (legibilidad perfecta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti para celebrar el ahorro y la compra -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FDF8F2',
+                        cremaOscuro: '#F5EBDD',
+                        chocolate: '#3E1F0D',
+                        chocolateSuave: '#5C341D',
+                        salsa: '#8B1E1E',
+                        salsaHover: '#701515',
+                        queso: '#F5B82E',
+                        quesoClaro: '#FDE68A',
+                        whatsapp: '#25D366',
+                        whatsappHover: '#1EBE5D',
+                        albahaca: '#2E6F40'
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'serif'],
+                        script: ['Caveat', 'cursive'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF8F2;
+            color: #3E1F0D;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Textura sutil tipo papel artesanal */
+        .bg-artesanal {
+            background-color: #FDF8F2;
+            background-image: radial-gradient(#3E1F0D0A 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        /* Efecto pincelada rústica inspirado en los flyers */
+        .brush-badge {
+            clip-path: polygon(2% 8%, 98% 2%, 100% 92%, 0% 98%);
+        }
+
+        .brush-pill {
+            clip-path: polygon(3% 0%, 97% 4%, 100% 95%, 0% 100%);
+        }
+
+        /* Animación suave para el pulso de ahorro */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-save-pulse {
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+
+        /* Tratamiento gastronómico cálido para las fotos reales de prepizzas */
+        .prepizza-photo {
+            filter: saturate(1.18) contrast(1.06) brightness(1.02);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EBDD;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B1E1E;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-artesanal min-h-screen pb-32 selection:bg-queso selection:text-chocolate">
+
+    <!-- BANNER SUPERIOR DE MARKETING -->
+    <div class="bg-salsa text-crema text-center py-2 px-4 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+        🔥 <span class="text-queso font-extrabold">¡HASTA 20% OFF EN COMBOS FAMILIARES!</span> Prepizzas caseras listas para hornear • Pedidos directo por WhatsApp 📲
+    </div>
+
+    <!-- HEADER / ENCABEZADO CON LOGO DE LA HERENCIA -->
+    <header class="sticky top-0 z-30 bg-crema/95 backdrop-blur-md border-b border-chocolate/10 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+            <!-- Logo Real + Fallback Vectorial fiel a "La Herencia - Recetas de Familia" -->
+            <div class="flex items-center gap-3">
+                <div id="logo-container" class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-full shadow-md bg-white border-2 border-chocolate overflow-hidden flex items-center justify-center relative group cursor-pointer" title="La Herencia - Recetas de Familia">
+                    <img id="brand-logo-img"
+                         src="./logo-La-Herencia-Recetas-de-Familia.png"
+                         alt="Logo La Herencia - Recetas de Familia"
+                         class="w-full h-full object-contain p-0.5"
+                         onerror="this.style.display='none'; document.getElementById('brand-logo-svg').classList.remove('hidden');">
+                    <!-- SVG Vectorial de respaldo automático -->
+                    <svg id="brand-logo-svg" viewBox="0 0 220 220" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="110" cy="110" r="106" fill="#FFFFFF" stroke="#3E1F0D" stroke-width="5"/>
+                        <circle cx="110" cy="110" r="98" fill="none" stroke="#C87D16" stroke-width="2.5" stroke-dasharray="140 20 140 20"/>
+                        <path d="M82 32 Q110 20 138 32 L118 76 L102 76 Z" fill="#FDE68A" stroke="#3E1F0D" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M84 35 Q110 24 136 35" fill="none" stroke="#F5B82E" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M87 41 Q110 31 133 41" fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="104" cy="52" r="6" fill="#B91C1C"/>
+                        <circle cx="114" cy="63" r="4" fill="#2E6F40"/>
+                        <text x="110" y="94" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="22" fill="#3E1F0D">LA</text>
+                        <text x="110" y="126" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="#3E1F0D">HERENCIA</text>
+                        <text x="110" y="155" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#3E1F0D">Recetas de Familia</text>
+                        <text x="110" y="191" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="16" fill="#3E1F0D">2901491740</text>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-display font-black text-lg sm:text-xl leading-none text-chocolate tracking-tight">LA HERENCIA</h1>
+                        <span class="bg-albahaca/15 text-albahaca text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Abierto</span>
+                    </div>
+                    <p class="font-script text-lg sm:text-xl text-chocolateSuave leading-tight">Recetas de Familia ❤️</p>
+                    <p class="text-[11px] text-chocolate/70 hidden sm:block">Prepizzas artesanales • Calidad casera</p>
+                </div>
+            </div>
+
+            <!-- Indicador rápido de promo + Botón Ver Carrito -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="header-savings-pill" class="hidden md:flex items-center gap-1.5 bg-queso/30 border border-queso px-3 py-1.5 rounded-full text-xs font-extrabold text-chocolate">
+                    <span>🏷️ Promo activa:</span>
+                    <span id="header-savings-amount" class="text-salsa text-sm">Combo OFF</span>
+                </div>
+
+                <button onclick="openCartDrawer()" class="relative bg-chocolate hover:bg-chocolateSuave text-crema px-3.5 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-md transition active:scale-95">
+                    <svg class="w-5 h-5 text-queso" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="hidden sm:inline">Mi Pedido</span>
+                    <span id="header-cart-count" class="bg-queso text-chocolate font-black text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BARRA DINÁMICA DE MARKETING EN TIEMPO REAL -->
+        <div id="savings-banner" class="bg-cremaOscuro border-t border-chocolate/10 px-4 py-2 transition-all">
+            <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-chocolate">
+                    <span id="savings-icon" class="text-base">🔥</span>
+                    <span id="savings-message">¡Aprovechá hasta <strong>20% OFF</strong> llevando en combo (desde <strong>$1.840 c/u</strong>)!</span>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-52">
+                    <div class="w-full bg-chocolate/15 h-2.5 rounded-full overflow-hidden">
+                        <div id="savings-progress-bar" class="bg-gradient-to-r from-salsa to-queso h-full rounded-full transition-all duration-500" style="width: 15%;"></div>
+                    </div>
+                    <span id="savings-badge-mini" class="text-[11px] font-black text-salsa whitespace-nowrap">Hasta 20% OFF</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION RÚSTICO CON FOTO REAL DE LAS PREPIZZAS -->
+    <main class="max-w-5xl mx-auto px-4 pt-6">
+        <section class="bg-gradient-to-br from-chocolate via-[#4E2812] to-salsa text-crema rounded-3xl p-5 sm:p-7 shadow-xl relative overflow-hidden mb-7">
+            <!-- Decoración sutil -->
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-queso/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <div class="md:col-span-7">
+                    <span class="inline-block bg-queso text-chocolate font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider mb-3 shadow-sm">
+                        🍕 Calidad casera, con el sabor de siempre
+                    </span>
+                    <h2 class="font-display font-black text-2xl sm:text-4xl leading-tight mb-2">
+                        Prepizzas Caseras listas para disfrutar en familia
+                    </h2>
+                    <p class="text-crema/90 text-sm sm:text-base mb-4 leading-relaxed">
+                        Elaboradas con ingredientes frescos y nuestras recetas familiares. <strong class="text-queso">Llevá en combo con hasta 20% OFF</strong> y recibí tu pedido rápido por WhatsApp.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                        <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5">✅ Horneadas hoy</span>
+                        <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5">✅ Masa tierna y dorada</span>
+                        <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5">✅ Desde $1.840 c/u</span>
+                    </div>
+                </div>
+
+                <!-- Vitrina visual de las prepizzas caseras -->
+                <div class="md:col-span-5">
+                    <div class="relative h-44 sm:h-52 w-full rounded-2xl overflow-hidden border-2 border-queso/60 shadow-2xl bg-[#5C2D12]">
+                        <img id="hero-showcase-img"
+                             src="./prepizza-x3.jpeg"
+                             alt="Prepizzas Caseras La Herencia"
+                             class="w-full h-full object-cover object-center prepizza-photo scale-105"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full" data-fallback-hero="true"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-chocolate/80 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                            <span class="bg-queso text-chocolate font-black text-xs px-2.5 py-1 rounded-lg shadow">✨ Receta Artesanal</span>
+                            <span class="font-script text-xl text-crema font-bold drop-shadow">¡Doraditas y caseras!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALERTA INTELIGENTE DE CONVERSIÓN (Aparece si lleva prepizzas sueltas que convienen en combo) -->
+        <div id="smart-upsell-alert" class="hidden mb-6 bg-quesoClaro border-2 border-queso rounded-2xl p-4 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <span class="text-2xl">💡</span>
+                <div>
+                    <p class="font-extrabold text-chocolate text-sm sm:text-base" id="upsell-title">¡Aprovechá el precio promocional de Combo!</p>
+                    <p class="text-xs sm:text-sm text-chocolateSuave" id="upsell-desc">Cambiá tus unidades sueltas por un Combo y pagá menos por cada prepizza.</p>
+                </div>
+            </div>
+            <button id="upsell-action-btn" onclick="applySmartCombo()" class="w-full sm:w-auto bg-salsa hover:bg-salsaHover text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition active:scale-95 whitespace-nowrap">
+                ¡Activar Combo!
+            </button>
+        </div>
+
+        <!-- TÍTULO DE CATÁLOGO -->
+        <div class="flex items-end justify-between mb-4">
+            <div>
+                <h3 class="font-display font-black text-xl sm:text-2xl text-chocolate">Nuestros Combos y Prepizzas</h3>
+                <p class="text-xs sm:text-sm text-chocolateSuave">Elegí tu combo artesanal o armá tu cantidad exacta</p>
+            </div>
+            <span class="font-script text-xl sm:text-2xl text-salsa font-bold -rotate-2">¡Hasta 20% OFF en combos!</span>
+        </div>
+
+        <!-- GRILLA DE PRODUCTOS Y COMBOS -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+            <!-- Las tarjetas se renderizan dinámicamente desde JS para mantener sincronía total -->
+        </div>
+
+        <!-- ARMADOR INTELIGENTE DE CANTIDAD LIBRE -->
+        <section class="bg-white border-2 border-chocolate/15 rounded-3xl p-5 sm:p-6 shadow-md mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-cremaOscuro text-salsa font-extrabold text-[11px] px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+                        🎯 Libertad total de compra
+                    </span>
+                    <h4 class="font-display font-black text-lg sm:text-xl text-chocolate">¿Necesitás una cantidad exacta?</h4>
+                    <p class="text-xs sm:text-sm text-chocolateSuave">Ingresá cuántas prepizzas querés (ej: 4, 5, 6, 12) y armamos automáticamente la combinación con mayor descuento.</p>
+                </div>
+
+                <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+                    <div class="flex items-center bg-cremaOscuro rounded-2xl p-1 border border-chocolate/15">
+                        <button type="button" onclick="adjustCustomQty(-1)" class="w-10 h-10 rounded-xl bg-white hover:bg-salsa hover:text-white font-black text-lg text-chocolate transition">−</button>
+                        <input type="number" id="custom-qty-input" min="1" max="100" value="4"
+                               class="w-14 text-center bg-transparent font-display font-black text-xl text-chocolate outline-none">
+                        <button type="button" onclick="adjustCustomQty(1)" class="w-10 h-10 rounded-xl bg-white hover:bg-salsa hover:text-white font-black text-lg text-chocolate transition">+</button>
+                    </div>
+
+                    <button type="button" onclick="applyCustomQuantity()"
+                            class="bg-chocolate hover:bg-chocolateSuave text-queso font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-2xl shadow transition active:scale-95 whitespace-nowrap">
+                        Armar al mejor precio ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONFIANZA Y CONTACTO DIRECTO -->
+        <section class="bg-cremaOscuro/80 border border-chocolate/10 rounded-3xl p-5 sm:p-6 text-center mb-8">
+            <p class="font-script text-2xl sm:text-3xl text-salsa font-bold mb-1">¿Tenés alguna consulta especial o pedido para eventos?</p>
+            <p class="text-xs sm:text-sm text-chocolateSuave mb-4">Escribinos directo a nuestro WhatsApp y te asesoramos al instante.</p>
+            <a href="https://wa.me/5492901491740?text=Hola%20La%20Herencia!%20Quisiera%20hacerles%20una%20consulta%20sobre%20las%20prepizzas%20caseras." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white font-extrabold text-sm px-5 py-3 rounded-2xl shadow-md transition active:scale-95">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                WhatsApp: 2901-491740
+            </a>
+        </section>
+    </main>
+
+    <!-- BARRA FLOTANTE INFERIOR DE RESUMEN Y CHECKOUT RÁPIDO -->
+    <div id="floating-cart-bar" class="fixed bottom-0 inset-x-0 z-30 p-3 sm:p-4 pointer-events-none transition-transform duration-300 translate-y-full">
+        <div class="max-w-3xl mx-auto pointer-events-auto bg-chocolate text-crema rounded-2xl sm:rounded-3xl p-3.5 sm:px-6 sm:py-4 shadow-2xl border-2 border-queso/60 flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                    <span id="float-total-prepizzas" class="bg-queso text-chocolate font-black text-xs px-2.5 py-0.5 rounded-full">0 prepizzas</span>
+                    <span id="float-savings-tag" class="hidden bg-salsa text-queso font-extrabold text-xs px-2.5 py-0.5 rounded-full animate-save-pulse">
+                        🏷️ Promo Combo
+                    </span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-xs text-crema/75">Total:</span>
+                    <span id="float-total-price" class="font-display font-black text-xl sm:text-2xl text-white">$0</span>
+                    <span id="float-regular-price" class="hidden text-xs text-crema/50 line-through">$0</span>
+                </div>
+            </div>
+
+            <button onclick="openCartDrawer()" class="bg-queso hover:bg-amber-400 text-chocolate font-black text-sm sm:text-base px-5 py-3.5 rounded-xl sm:rounded-2xl shadow-lg flex items-center gap-2 transition active:scale-95">
+                <span>Finalizar Pedido</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- DRAWER / MODAL DE CARRITO Y CHECKOUT EN UN PASO -->
+    <div id="cart-modal" class="fixed inset-0 z-40 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeCartDrawer()" class="fixed inset-0 bg-chocolate/70 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Panel deslizable -->
+        <div class="fixed inset-y-0 right-0 max-w-lg w-full bg-crema shadow-2xl flex flex-col h-full overflow-hidden">
+            <!-- Header Modal -->
+            <div class="bg-chocolate text-crema px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-black text-xl">Tu Pedido en La Herencia</h3>
+                    <p class="text-xs text-crema/80">Revisá tus combos y completá tus datos para enviar</p>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-crema transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Contenido Scrolleable -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- Banner de Promo dentro del carrito -->
+                <div id="drawer-savings-box" class="hidden bg-gradient-to-r from-salsa to-[#A62424] text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
+                    <div>
+                        <p class="text-xs uppercase font-bold text-queso tracking-wider">🎉 ¡Precio Promocional Aplicado!</p>
+                        <p class="font-extrabold text-base sm:text-lg" id="drawer-savings-value">Estás llevando precio de combo con descuento</p>
+                    </div>
+                    <span class="text-3xl">🥳</span>
+                </div>
+
+                <!-- Lista de ítems elegidos -->
+                <div>
+                    <h4 class="font-extrabold text-sm uppercase tracking-wider text-chocolate/70 mb-3">Detalle de productos</h4>
+                    <div id="cart-items-list" class="space-y-3">
+                        <!-- Items dinámicos -->
+                    </div>
+                </div>
+
+                <!-- Resumen de Totales -->
+                <div id="cart-summary-box" class="bg-cremaOscuro rounded-2xl p-4 space-y-2 border border-chocolate/10">
+                    <div class="flex justify-between text-sm text-chocolateSuave">
+                        <span>Total de prepizzas caseras:</span>
+                        <span id="summary-prepizzas-count" class="font-bold text-chocolate">0 unidades</span>
+                    </div>
+                    <div id="summary-regular-row" class="hidden flex justify-between text-sm text-chocolateSuave">
+                        <span>Precio regular por unidad:</span>
+                        <span id="summary-regular-price" class="line-through">$0</span>
+                    </div>
+                    <div id="summary-discount-row" class="hidden flex justify-between text-sm font-extrabold text-salsa">
+                        <span>Beneficio aplicado:</span>
+                        <span id="summary-discount-amount">Precio Combo</span>
+                    </div>
+                    <div class="border-t border-chocolate/15 pt-2 flex justify-between items-center">
+                        <span class="font-extrabold text-base text-chocolate">Total a pagar:</span>
+                        <span id="summary-final-total" class="font-display font-black text-2xl text-chocolate">$0</span>
+                    </div>
+                </div>
+
+                <!-- Formulario de Datos del Cliente (Checkout 1 paso) -->
+                <form id="checkout-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                    <h4 class="font-extrabold text-sm uppercase tracking-wider text-chocolate/70 pt-1">Tus datos para el pedido</h4>
+
+                    <div>
+                        <label class="block text-xs font-bold text-chocolate mb-1">Tu Nombre *</label>
+                        <input type="text" id="customer-name" required placeholder="Ej: Juan Pérez"
+                               class="w-full bg-white border-2 border-chocolate/15 focus:border-salsa rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none transition">
+                    </div>
+
+                    <!-- Modalidad de entrega -->
+                    <div>
+                        <label class="block text-xs font-bold text-chocolate mb-1.5">¿Cómo recibís tu pedido? *</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="delivery-type" value="Envío a domicilio" checked onchange="toggleAddressField()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-chocolate/15 bg-white peer-checked:border-salsa peer-checked:bg-salsa/5 text-center transition">
+                                    <span class="block text-lg">🛵</span>
+                                    <span class="text-xs font-extrabold text-chocolate">Envío a domicilio</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="delivery-type" value="Retiro en local" onchange="toggleAddressField()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-chocolate/15 bg-white peer-checked:border-salsa peer-checked:bg-salsa/5 text-center transition">
+                                    <span class="block text-lg">🏠</span>
+                                    <span class="text-xs font-extrabold text-chocolate">Retiro personalmente</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dirección (visible si elige envío) -->
+                    <div id="address-field-container">
+                        <label class="block text-xs font-bold text-chocolate mb-1">Dirección de entrega *</label>
+                        <input type="text" id="customer-address" required placeholder="Calle, número, barrio o referencias"
+                               class="w-full bg-white border-2 border-chocolate/15 focus:border-salsa rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none transition">
+                    </div>
+
+                    <!-- Forma de pago -->
+                    <div>
+                        <label class="block text-xs font-bold text-chocolate mb-1.5">Forma de pago *</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="Efectivo" checked class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-chocolate/15 bg-white peer-checked:border-salsa peer-checked:bg-salsa/5 text-center text-xs font-extrabold text-chocolate transition">
+                                    💵 Efectivo
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="Transferencia" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-chocolate/15 bg-white peer-checked:border-salsa peer-checked:bg-salsa/5 text-center text-xs font-extrabold text-chocolate transition">
+                                    🏦 Transferencia
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Notas opcionales -->
+                    <div>
+                        <label class="block text-xs font-bold text-chocolate mb-1">Aclaraciones o notas (opcional)</label>
+                        <input type="text" id="customer-notes" placeholder="Ej: Horario de entrega, timbre, etc."
+                               class="w-full bg-white border-2 border-chocolate/15 focus:border-salsa rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none transition">
+                    </div>
+
+                    <!-- Botón Confirmar Pedido -->
+                    <div class="pt-2 pb-4">
+                        <button type="submit" id="submit-order-btn"
+                                class="w-full bg-whatsapp hover:bg-whatsappHover text-white font-black text-base py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 transition active:scale-95">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Confirmar y Enviar por WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE AGRADECIMIENTO PERSONALIZADO POST-COMPRA -->
+    <div id="thank-you-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-chocolate/80 backdrop-blur-md"></div>
+
+        <div class="relative z-10 bg-crema border-4 border-queso rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl overflow-y-auto max-h-[92vh]">
+            <!-- Ícono corazón y marca -->
+            <div class="w-20 h-20 mx-auto mb-3 bg-salsa text-queso rounded-full flex items-center justify-center shadow-lg text-4xl">
+                ❤️
+            </div>
+
+            <span class="font-script text-2xl sm:text-3xl text-salsa font-bold block">La Herencia • Recetas de Familia</span>
+            <h3 class="font-display font-black text-2xl sm:text-3xl text-chocolate mt-1 mb-2">
+                ¡Muchas gracias por tu compra, <span id="ty-customer-name" class="text-salsa">Cliente</span>!
+            </h3>
+            <p class="text-sm text-chocolateSuave mb-4">
+                Valoramos muchísimo que elijas nuestras prepizzas caseras. Ya preparamos el detalle de tu pedido para enviarlo directo a nuestro WhatsApp.
+            </p>
+
+            <!-- Destacado de beneficio logrado -->
+            <div id="ty-savings-banner" class="hidden bg-queso text-chocolate rounded-2xl p-3.5 mb-4 shadow-sm border border-chocolate/15">
+                <p class="text-xs font-extrabold uppercase tracking-wider">🎉 ¡Excelente elección!</p>
+                <p class="font-display font-black text-lg sm:text-xl" id="ty-savings-amount">Aprovechaste nuestros combos promocionales</p>
+            </div>
+
+            <!-- Resumen compacto del pedido -->
+            <div class="bg-cremaOscuro rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5 mb-5 border border-chocolate/10">
+                <p class="font-extrabold text-chocolate border-b border-chocolate/10 pb-1.5 mb-2">📋 Resumen de tu pedido:</p>
+                <div id="ty-order-items" class="space-y-1 text-chocolateSuave"></div>
+                <div class="border-t border-chocolate/10 pt-2 mt-2 flex justify-between font-black text-chocolate text-base">
+                    <span>Total:</span>
+                    <span id="ty-order-total">$0</span>
+                </div>
+                <p class="text-[11px] text-chocolate/75 pt-1" id="ty-delivery-info"></p>
+            </div>
+
+            <!-- Botón principal para abrir WhatsApp -->
+            <a id="ty-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="w-full bg-whatsapp hover:bg-whatsappHover text-white font-black text-base py-4 px-5 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition transform hover:scale-[1.02] active:scale-95 mb-3">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>Enviar Pedido por WhatsApp</span>
+            </a>
+
+            <button onclick="resetAndCloseThankYou()" class="text-xs font-bold text-chocolate/70 hover:text-chocolate underline py-2">
+                Volver a la tienda / Hacer otro pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX / VISTA AMPLIADA DE FOTO REAL -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closePhotoLightbox()" class="fixed inset-0 bg-chocolate/85 backdrop-blur-md"></div>
+        <div class="relative z-10 max-w-2xl w-full bg-crema rounded-3xl overflow-hidden shadow-2xl border-4 border-queso">
+            <button onclick="closePhotoLightbox()" class="absolute top-3 right-3 z-20 bg-chocolate/90 hover:bg-salsa text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition">
+                ✕
+            </button>
+            <div class="relative aspect-[4/3] bg-chocolate overflow-hidden">
+                <img id="lightbox-img"
+                     src="prepizza-x3.jpeg"
+                     alt="Prepizzas Caseras La Herencia"
+                     onerror="this.src='https://placehold.co/800x600/8B1E1E/F5B82E?text=Prepizzas+Caseras+La+Herencia'"
+                     class="w-full h-full object-cover object-center prepizza-photo">
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-chocolate/90 via-chocolate/40 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-white">
+                    <span class="bg-queso text-chocolate font-black text-xs px-3 py-1 rounded-full uppercase">La Herencia • Recetas de Familia</span>
+                    <h4 id="lightbox-title" class="font-display font-black text-xl sm:text-2xl mt-1.5 drop-shadow">Prepizzas Caseras</h4>
+                    <p id="lightbox-desc" class="text-xs sm:text-sm text-crema/90 drop-shadow">Elaboradas artesanalmente, doradas y listas para hornear.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST / NOTIFICACIÓN RÁPIDA -->
+    <div id="toast-notification" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-chocolate text-queso font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl border border-queso/40 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
+        <span id="toast-text">¡Agregado al pedido!</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 🖼️ CONFIGURACIÓN FÁCIL DE IMÁGENES (Reemplazá aquí tus propias fotos)
+        // =========================================================================
+        // Podés poner el nombre de tu archivo local (ej: "mi-foto.jpg") o una URL web.
+        const BRAND_IMAGES = {
+            logo: "La Herencia, Recetas de Familia.png",
+            heroDestacada: "prepizza-x3.jpeg"
+        };
+
+        const CATALOG_IMAGES = {
+            pack3: "prepizza-x3.jpeg",   // Foto para Combo Familiar x3 (13% OFF)
+            pack2: "prepizza-x2.jpeg",   // Foto para Combo Dúo x2 (9% OFF)
+            pack10: "prepizza-x8.jpeg",  // Foto para Combo Gran Mesa x10 (20% OFF)
+            unidad1: "prepizza-x1.jpeg"  // Foto para Prepizza Clásica x1
+        };
+
+        // =========================================================================
+        // CONFIGURACIÓN Y CATÁLOGO DE LA HERENCIA
+        // =========================================================================
+        const WHATSAPP_NUMBER = "5492901491740";
+        const UNIT_BASE_PRICE = 2300;
+
+        const PRODUCTS = [
+            {
+                id: "pack-3",
+                name: "Combo Familiar x3",
+                subtitle: "3 Prepizzas Caseras",
+                prepizzasCount: 3,
+                price: 6000,
+                regularPrice: 6900,
+                discountPercent: 13,
+                unitEquivalentText: "¡Te queda a $2.000 c/u!",
+                badge: "⭐ LA MÁS ELEGIDA",
+                badgeColor: "bg-queso text-chocolate",
+                highlight: true,
+                description: "La opción favorita de nuestros clientes para resolver la cena en familia con auténtico sabor casero.",
+                visualCount: 3,
+                imageUrl: CATALOG_IMAGES.pack3
+            },
+            {
+                id: "pack-2",
+                name: "Combo Dúo x2",
+                subtitle: "2 Prepizzas Caseras",
+                prepizzasCount: 2,
+                price: 4200,
+                regularPrice: 4600,
+                discountPercent: 9,
+                unitEquivalentText: "¡Te queda a $2.100 c/u!",
+                badge: "💛 IDEAL COMPARTIR",
+                badgeColor: "bg-albahaca text-white",
+                highlight: false,
+                description: "Dos prepizzas doradas y tiernas listas para hornear y disfrutar en pareja o amigos.",
+                visualCount: 2,
+                imageUrl: CATALOG_IMAGES.pack2
+            },
+            {
+                id: "pack-10",
+                name: "Combo Gran Mesa x10",
+                subtitle: "10 Prepizzas Caseras",
+                prepizzasCount: 10,
+                price: 18400,
+                regularPrice: 23000,
+                discountPercent: 20,
+                unitEquivalentText: "¡Te queda a $1.840 c/u!",
+                badge: "🔥 MÁXIMO DESCUENTO",
+                badgeColor: "bg-salsa text-queso",
+                highlight: false,
+                description: "Nuestro mayor descuento por cantidad. Ideal para eventos, reuniones o tener siempre listas en el freezer.",
+                visualCount: 10,
+                imageUrl: CATALOG_IMAGES.pack10
+            },
+            {
+                id: "unidad-1",
+                name: "Prepizza Clásica x1",
+                subtitle: "1 Prepizza Casera",
+                prepizzasCount: 1,
+                price: 2300,
+                regularPrice: 2300,
+                discountPercent: 0,
+                unitEquivalentText: "Ideal para probar · Horneadas hoy",
+                badge: "RECETA FAMILIAR",
+                badgeColor: "bg-chocolate/85 text-crema",
+                highlight: false,
+                description: "Elaborada artesanalmente con ingredientes seleccionados y el sabor de siempre.",
+                visualCount: 1,
+                imageUrl: CATALOG_IMAGES.unidad1
+            }
+        ];
+
+        // Estado del carrito: { [productId]: quantity }
+        let cart = {
+            "pack-3": 0,
+            "pack-2": 0,
+            "pack-10": 0,
+            "unidad-1": 0
+        };
+
+        // Formateador de moneda Argentina ($4.200)
+        function formatARS(amount) {
+            return "$" + amount.toLocaleString("es-AR");
+        }
+
+        // Lightbox para ver cualquiera de las 4 fotos en grande
+        function openPhotoLightbox(imgUrl, title, desc) {
+            const modal = document.getElementById("photo-lightbox");
+            document.getElementById("lightbox-img").src = imgUrl;
+            document.getElementById("lightbox-title").textContent = title;
+            document.getElementById("lightbox-desc").textContent = desc;
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePhotoLightbox() {
+            document.getElementById("photo-lightbox").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        // Genera ilustración SVG apetitosa de prepizzas doradas sobre tabla rústica (solo respaldo si onerror)
+        function renderPrepizzaIllustration(count) {
+            let pizzasSVG = "";
+            if (count === 1) {
+                pizzasSVG = `
+                    <g transform="translate(150, 75)">
+                        <ellipse cx="0" cy="4" rx="58" ry="26" fill="#5C2D12" opacity="0.35"/>
+                        <ellipse cx="0" cy="0" rx="56" ry="24" fill="#E89B3C" stroke="#9A4E12" stroke-width="2.5"/>
+                        <ellipse cx="0" cy="-1" rx="48" ry="19" fill="#D94826"/>
+                    </g>`;
+            } else if (count === 2) {
+                pizzasSVG = `
+                    <g transform="translate(115, 72)">
+                        <ellipse cx="0" cy="0" rx="46" ry="20" fill="#E89B3C" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="39" ry="15" fill="#D94826"/>
+                    </g>
+                    <g transform="translate(185, 78)">
+                        <ellipse cx="0" cy="0" rx="46" ry="20" fill="#F2AA4C" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="39" ry="15" fill="#D94826"/>
+                    </g>`;
+            } else if (count === 3) {
+                pizzasSVG = `
+                    <g transform="translate(150, 62)">
+                        <ellipse cx="0" cy="0" rx="44" ry="18" fill="#E29132" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="37" ry="14" fill="#D94826"/>
+                    </g>
+                    <g transform="translate(108, 80)">
+                        <ellipse cx="0" cy="0" rx="44" ry="18" fill="#E89B3C" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="37" ry="14" fill="#D94826"/>
+                    </g>
+                    <g transform="translate(192, 80)">
+                        <ellipse cx="0" cy="0" rx="44" ry="18" fill="#F2AA4C" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="37" ry="14" fill="#D94826"/>
+                    </g>`;
+            } else {
+                pizzasSVG = `
+                    <g transform="translate(115, 62)">
+                        <ellipse cx="0" cy="0" rx="40" ry="16" fill="#E29132" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="33" ry="12" fill="#D94826"/>
+                    </g>
+                    <g transform="translate(185, 62)">
+                        <ellipse cx="0" cy="0" rx="40" ry="16" fill="#E29132" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="33" ry="12" fill="#D94826"/>
+                    </g>
+                    <g transform="translate(110, 82)">
+                        <ellipse cx="0" cy="0" rx="41" ry="17" fill="#F2AA4C" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="34" ry="13" fill="#D94826"/>
+                    </g>
+                    <g transform="translate(190, 82)">
+                        <ellipse cx="0" cy="0" rx="41" ry="17" fill="#F2AA4C" stroke="#9A4E12" stroke-width="2"/>
+                        <ellipse cx="0" cy="-1" rx="34" ry="13" fill="#D94826"/>
+                    </g>`;
+            }
+
+            return `
+                <svg viewBox="0 0 300 130" class="w-full h-full object-cover bg-gradient-to-b from-[#F6E6D0] to-[#E9CFAF]" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="28" y="45" width="244" height="58" rx="14" fill="#A65E34"/>
+                    ${pizzasSVG}
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // RENDERIZADO DEL CATÁLOGO
+        // ==========================================
+        function renderProducts() {
+            const grid = document.getElementById("products-grid");
+            grid.innerHTML = PRODUCTS.map(product => {
+                const qty = cart[product.id] || 0;
+                const hasDiscount = product.discountPercent > 0;
+                const isStarOption = Boolean(product.highlight);
+
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-2 ${qty > 0 ? 'border-salsa ring-2 ring-salsa/20' : (isStarOption ? 'border-queso ring-2 ring-queso/40' : 'border-chocolate/10')} flex flex-col justify-between">
+                        <div>
+                            <!-- Foto de Prepizzas + Fallback automático + Badges -->
+                            <div onclick="openPhotoLightbox('${product.imageUrl}', '${product.name}', '${product.description.replace(/'/g, "\\'")}')"
+                                 class="group cursor-pointer relative h-48 sm:h-52 w-full overflow-hidden bg-[#E9CFAF]">
+                                <img src="${product.imageUrl}"
+                                     alt="${product.name} - La Herencia"
+                                     class="w-full h-full object-cover object-center prepizza-photo transition-transform duration-500 group-hover:scale-105"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <div class="hidden w-full h-full">
+                                    ${renderPrepizzaIllustration(product.visualCount)}
+                                </div>
+
+                                <!-- Sombra sutil solo en bordes para legibilidad de etiquetas sin tapar la prepizza -->
+                                <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-chocolate/65 to-transparent pointer-events-none"></div>
+
+                                <!-- Etiqueta de unidades -->
+                                <span class="absolute top-3 left-3 bg-chocolate/90 backdrop-blur-sm text-queso font-extrabold text-[11px] px-3 py-1 rounded-full shadow">
+                                    ${product.visualCount}x ${product.visualCount === 1 ? 'UNIDAD' : 'UNIDADES'}
+                                </span>
+
+                                <!-- Badge destacado -->
+                                <span class="absolute top-3 right-3 ${product.badgeColor} font-extrabold text-[11px] px-3 py-1 rounded-full shadow tracking-wide">
+                                    ${product.badge}
+                                </span>
+
+                                <!-- Porcentaje de descuento en amarillo queso -->
+                                ${hasDiscount ? `
+                                    <div class="absolute bottom-3 right-3 bg-queso text-chocolate font-black text-xs sm:text-sm px-3.5 py-1 rounded-xl shadow-lg border border-chocolate/20 transform -rotate-2">
+                                        ${product.discountPercent}% OFF
+                                    </div>
+                                ` : ''}
+
+                                <!-- Indicador sutil de zoom -->
+                                <span class="absolute bottom-3 left-3 bg-chocolate/75 text-crema text-[10px] font-bold px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 transition">
+                                    🔍 Ampliar foto
+                                </span>
+                            </div>
+
+                            <!-- Info del Combo -->
+                            <div class="p-4 sm:p-5">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <div>
+                                        <h4 class="font-display font-black text-xl text-chocolate leading-tight">${product.name}</h4>
+                                        <p class="text-xs font-bold text-salsa uppercase tracking-wide">${product.subtitle}</p>
+                                    </div>
+                                    ${isStarOption ? `<span class="bg-salsa/10 text-salsa text-[10px] font-black px-2.5 py-1 rounded-lg uppercase">Recomendado</span>` : ''}
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-chocolateSuave mt-2 leading-relaxed">
+                                    ${product.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Precio + Gancho unitario y Selector de Cantidad -->
+                        <div class="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-chocolate/10 flex items-center justify-between gap-3 ${isStarOption ? 'bg-queso/15' : 'bg-crema/40'}">
+                            <div>
+                                ${hasDiscount ? `
+                                    <span class="block text-xs text-chocolate/50 line-through font-semibold">Antes ${formatARS(product.regularPrice)}</span>
+                                ` : `<span class="block text-[11px] text-chocolate/60 font-semibold">Precio regular</span>`}
+                                <span class="font-display font-black text-2xl sm:text-3xl text-chocolate leading-none">${formatARS(product.price)}</span>
+                                <span class="block text-xs font-extrabold ${hasDiscount ? 'text-albahaca' : 'text-chocolateSuave'} mt-1">
+                                    ${product.unitEquivalentText}
+                                </span>
+                            </div>
+
+                            <!-- Controles táctiles grandes (+ / -) -->
+                            ${qty === 0 ? `
+                                <button onclick="updateQuantity('${product.id}', 1)"
+                                        class="${isStarOption ? 'bg-chocolate hover:bg-chocolateSuave text-queso' : 'bg-salsa hover:bg-salsaHover text-white'} font-extrabold text-sm px-4 py-3 rounded-2xl shadow-md flex items-center gap-1.5 transition active:scale-95">
+                                    <span>Agregar</span>
+                                    <span class="text-lg leading-none">+</span>
+                                </button>
+                            ` : `
+                                <div class="flex items-center bg-chocolate text-crema rounded-2xl p-1 shadow-md">
+                                    <button onclick="updateQuantity('${product.id}', -1)" aria-label="Restar"
+                                            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 font-black text-lg flex items-center justify-center transition active:scale-90">
+                                        −
+                                    </button>
+                                    <span class="w-9 text-center font-black text-base text-queso">${qty}</span>
+                                    <button onclick="updateQuantity('${product.id}', 1)" aria-label="Sumar"
+                                            class="w-9 h-9 rounded-xl bg-queso text-chocolate hover:bg-amber-400 font-black text-lg flex items-center justify-center transition active:scale-90">
+                                        +
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ==========================================
+        // LÓGICA DE CARRITO Y BENEFICIOS DE COMBO
+        // ==========================================
+        function getCartTotals() {
+            let totalPrepizzas = 0;
+            let totalPrice = 0;
+            let regularEquivalentPrice = 0;
+            let maxDiscountPercent = 0;
+            let hasPromoCombo = false;
+
+            PRODUCTS.forEach(product => {
+                const qty = cart[product.id] || 0;
+                if (qty > 0) {
+                    totalPrepizzas += product.prepizzasCount * qty;
+                    totalPrice += product.price * qty;
+                    regularEquivalentPrice += product.regularPrice * qty;
+                    if (product.discountPercent > 0) {
+                        hasPromoCombo = true;
+                        maxDiscountPercent = Math.max(maxDiscountPercent, product.discountPercent);
+                    }
+                }
+            });
+
+            return {
+                totalPrepizzas,
+                totalPrice,
+                regularEquivalentPrice,
+                maxDiscountPercent,
+                hasPromoCombo
+            };
+        }
+
+        function updateQuantity(productId, delta) {
+            const current = cart[productId] || 0;
+            const next = Math.max(0, current + delta);
+            cart[productId] = next;
+
+            if (delta > 0) {
+                const prod = PRODUCTS.find(p => p.id === productId);
+                if (prod.discountPercent > 0) {
+                    showToast(`🎉 ¡Sumaste ${prod.name} (${prod.discountPercent}% OFF)!`);
+                } else {
+                    showToast(`🍕 ¡Prepizza agregada al pedido!`);
+                }
+            }
+
+            updateAllUI();
+        }
+        // Conversión inteligente si lleva prepizzas sueltas que convienen en combo
+        function checkSmartUpsell() {
+            const unitQty = cart["unidad-1"] || 0;
+            const alertBox = document.getElementById("smart-upsell-alert");
+            const titleEl = document.getElementById("upsell-title");
+            const descEl = document.getElementById("upsell-desc");
+            const btnEl = document.getElementById("upsell-action-btn");
+
+            if (unitQty >= 10) {
+                alertBox.classList.remove("hidden");
+                titleEl.textContent = "¡Tenés 10 prepizzas sueltas! Pasate al Combo Gran Mesa x10 (20% OFF)";
+                descEl.textContent = "Llevás las mismas 10 prepizzas caseras por $18.400 total ($1.840 c/u).";
+                btnEl.textContent = "¡Activar 20% OFF!";
+                btnEl.dataset.targetCombo = "pack-10";
+                btnEl.dataset.unitsToReplace = "10";
+            } else if (unitQty >= 3) {
+                alertBox.classList.remove("hidden");
+                titleEl.textContent = "¡Tenés 3 prepizzas sueltas! Pasate al Combo Familiar x3 (13% OFF)";
+                descEl.textContent = "Cambiá tus 3 unidades por el Combo Familiar y pagá solo $2.000 c/u ($6.000 total).";
+                btnEl.textContent = "¡Activar 13% OFF!";
+                btnEl.dataset.targetCombo = "pack-3";
+                btnEl.dataset.unitsToReplace = "3";
+            } else if (unitQty === 2) {
+                alertBox.classList.remove("hidden");
+                titleEl.textContent = "¡Tenés 2 prepizzas sueltas! Aprovechá el Combo Dúo x2 (9% OFF)";
+                descEl.textContent = "Son las mismas 2 prepizzas caseras por $4.200 total ($2.100 c/u).";
+                btnEl.textContent = "¡Activar 9% OFF!";
+                btnEl.dataset.targetCombo = "pack-2";
+                btnEl.dataset.unitsToReplace = "2";
+            } else {
+                alertBox.classList.add("hidden");
+            }
+        }
+
+        function applySmartCombo() {
+            const btnEl = document.getElementById("upsell-action-btn");
+            const targetCombo = btnEl.dataset.targetCombo;
+            const unitsToReplace = parseInt(btnEl.dataset.unitsToReplace || "0", 10);
+
+            if (targetCombo && cart["unidad-1"] >= unitsToReplace) {
+                cart["unidad-1"] -= unitsToReplace;
+                cart[targetCombo] = (cart[targetCombo] || 0) + 1;
+                const comboObj = PRODUCTS.find(p => p.id === targetCombo);
+                showToast(`🥳 ¡Genial! Activaste ${comboObj.name} (${comboObj.discountPercent}% OFF)`);
+                updateAllUI();
+            }
+        }
+
+        // Armador inteligente de cantidad libre (descompone cualquier número en los packs con mayor descuento)
+        function adjustCustomQty(delta) {
+            const input = document.getElementById("custom-qty-input");
+            const current = parseInt(input.value || "1", 10);
+            input.value = Math.max(1, Math.min(100, current + delta));
+        }
+
+        function applyCustomQuantity() {
+            const input = document.getElementById("custom-qty-input");
+            let remaining = parseInt(input.value || "0", 10);
+            if (isNaN(remaining) || remaining < 1) {
+                showToast("⚠️ Ingresá una cantidad válida mayor a 0");
+                return;
+            }
+
+            const p10 = Math.floor(remaining / 10);
+            remaining %= 10;
+            const p3 = Math.floor(remaining / 3);
+            remaining %= 3;
+            const p2 = Math.floor(remaining / 2);
+            remaining %= 2;
+            const p1 = remaining;
+
+            cart["pack-10"] = p10;
+            cart["pack-3"] = p3;
+            cart["pack-2"] = p2;
+            cart["unidad-1"] = p1;
+
+            updateAllUI();
+            const totals = getCartTotals();
+            showToast(`✨ ¡Listo! Armamos ${totals.totalPrepizzas} prepizzas al mejor precio`);
+        }
+
+        function updateAllUI() {
+            renderProducts();
+            checkSmartUpsell();
+
+            const totals = getCartTotals();
+
+            // Header badge y estado de combo
+            document.getElementById("header-cart-count").textContent = totals.totalPrepizzas;
+            const headerSavingsPill = document.getElementById("header-savings-pill");
+            if (totals.hasPromoCombo) {
+                headerSavingsPill.classList.remove("hidden");
+                headerSavingsPill.classList.add("flex");
+                document.getElementById("header-savings-amount").textContent = `Hasta ${totals.maxDiscountPercent}% OFF`;
+            } else {
+                headerSavingsPill.classList.add("hidden");
+                headerSavingsPill.classList.remove("flex");
+            }
+
+            // Barra dinámica superior de marketing
+            const savingsMsg = document.getElementById("savings-message");
+            const savingsIcon = document.getElementById("savings-icon");
+            const progressBar = document.getElementById("savings-progress-bar");
+            const badgeMini = document.getElementById("savings-badge-mini");
+
+            if (totals.totalPrepizzas === 0) {
+                savingsIcon.textContent = "🔥";
+                savingsMsg.innerHTML = `¡Aprovechá hasta <strong>20% OFF</strong> llevando en combo (desde <strong>$1.840 c/u</strong>)!`;
+                progressBar.style.width = "15%";
+                badgeMini.textContent = "Hasta 20% OFF";
+            } else if (!totals.hasPromoCombo) {
+                savingsIcon.textContent = "💡";
+                savingsMsg.innerHTML = `¡Pasate a <strong>Combo</strong> y pagá hasta <strong>20% menos</strong> por prepizza!`;
+                progressBar.style.width = "40%";
+                badgeMini.textContent = "Precio Unidad";
+            } else {
+                savingsIcon.textContent = "🎉";
+                savingsMsg.innerHTML = `¡Excelente elección! Estás llevando <strong>precio promocional de combo</strong> (${totals.maxDiscountPercent}% OFF).`;
+                progressBar.style.width = "100%";
+                badgeMini.textContent = `${totals.maxDiscountPercent}% OFF Activo`;
+            }
+
+            // Barra flotante inferior
+            const floatingBar = document.getElementById("floating-cart-bar");
+            if (totals.totalPrepizzas > 0) {
+                floatingBar.classList.remove("translate-y-full");
+                document.getElementById("float-total-prepizzas").textContent =
+                    `${totals.totalPrepizzas} ${totals.totalPrepizzas === 1 ? 'prepizza' : 'prepizzas'}`;
+                document.getElementById("float-total-price").textContent = formatARS(totals.totalPrice);
+
+                const floatSavingsTag = document.getElementById("float-savings-tag");
+                const floatRegularPrice = document.getElementById("float-regular-price");
+
+                if (totals.hasPromoCombo) {
+                    floatSavingsTag.classList.remove("hidden");
+                    floatSavingsTag.textContent = `🏷️ ${totals.maxDiscountPercent}% OFF aplicado`;
+                    floatRegularPrice.classList.remove("hidden");
+                    floatRegularPrice.textContent = formatARS(totals.regularEquivalentPrice);
+                } else {
+                    floatSavingsTag.classList.add("hidden");
+                    floatRegularPrice.classList.add("hidden");
+                }
+            } else {
+                floatingBar.classList.add("translate-y-full");
+            }
+
+            renderDrawerCart(totals);
+        }
+
+        // ==========================================
+        // DRAWER / CARRITO LATERAL
+        // ==========================================
+        function openCartDrawer() {
+            const totals = getCartTotals();
+            if (totals.totalPrepizzas === 0) {
+                showToast("🍕 Agregá al menos 1 combo o prepizza para pedir");
+                return;
+            }
+            document.getElementById("cart-modal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCartDrawer() {
+            document.getElementById("cart-modal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function renderDrawerCart(totals) {
+            const listEl = document.getElementById("cart-items-list");
+            const activeItems = PRODUCTS.filter(p => (cart[p.id] || 0) > 0);
+
+            if (activeItems.length === 0) {
+                listEl.innerHTML = `<p class="text-sm text-chocolateSuave text-center py-4">Tu carrito está vacío.</p>`;
+            } else {
+                listEl.innerHTML = activeItems.map(item => {
+                    const qty = cart[item.id];
+                    const subtotal = item.price * qty;
+
+                    return `
+                        <div class="bg-white rounded-2xl p-3.5 border border-chocolate/10 flex items-center justify-between gap-3 shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-extrabold text-sm text-chocolate">${item.name}</span>
+                                    ${item.discountPercent > 0 ? `<span class="bg-queso text-chocolate text-[10px] font-black px-2 py-0.5 rounded-full">${item.discountPercent}% OFF</span>` : ''}
+                                </div>
+                                <p class="text-xs text-chocolateSuave">${item.subtitle} • ${formatARS(subtotal)}</p>
+                            </div>
+
+                            <div class="flex items-center bg-cremaOscuro rounded-xl p-1">
+                                <button type="button" onclick="updateQuantity('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white font-black text-chocolate hover:bg-salsa hover:text-white transition">−</button>
+                                <span class="w-7 text-center font-extrabold text-sm text-chocolate">${qty}</span>
+                                <button type="button" onclick="updateQuantity('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-chocolate text-queso font-black hover:bg-chocolateSuave transition">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // Banner de beneficio en el drawer
+            const drawerSavingsBox = document.getElementById("drawer-savings-box");
+            if (totals.hasPromoCombo) {
+                drawerSavingsBox.classList.remove("hidden");
+                document.getElementById("drawer-savings-value").textContent = `Estás llevando precio promocional (${totals.maxDiscountPercent}% OFF)`;
+            } else {
+                drawerSavingsBox.classList.add("hidden");
+            }
+
+            // Resumen numérico
+            document.getElementById("summary-prepizzas-count").textContent =
+                `${totals.totalPrepizzas} ${totals.totalPrepizzas === 1 ? 'unidad' : 'unidades'}`;
+            document.getElementById("summary-final-total").textContent = formatARS(totals.totalPrice);
+
+            const regularRow = document.getElementById("summary-regular-row");
+            const discountRow = document.getElementById("summary-discount-row");
+
+            if (totals.hasPromoCombo) {
+                regularRow.classList.remove("hidden");
+                discountRow.classList.remove("hidden");
+                document.getElementById("summary-regular-price").textContent = formatARS(totals.regularEquivalentPrice);
+                document.getElementById("summary-discount-amount").textContent = `Hasta ${totals.maxDiscountPercent}% OFF`;
+            } else {
+                regularRow.classList.add("hidden");
+                discountRow.classList.add("hidden");
+            }
+        }
+
+        function toggleAddressField() {
+            const deliveryType = document.querySelector('input[name="delivery-type"]:checked').value;
+            const addressContainer = document.getElementById("address-field-container");
+            const addressInput = document.getElementById("customer-address");
+
+            if (deliveryType === "Envío a domicilio") {
+                addressContainer.classList.remove("hidden");
+                addressInput.required = true;
+            } else {
+                addressContainer.classList.add("hidden");
+                addressInput.required = false;
+            }
+        }
+
+        // ==========================================
+        // FINALIZAR COMPRA, AGRADECIMIENTO Y WHATSAPP
+        // ==========================================
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+
+            const totals = getCartTotals();
+            if (totals.totalPrepizzas === 0) return;
+
+            const name = document.getElementById("customer-name").value.trim();
+            const deliveryType = document.querySelector('input[name="delivery-type"]:checked').value;
+            const address = document.getElementById("customer-address").value.trim();
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+            const notes = document.getElementById("customer-notes").value.trim();
+
+            // Armar líneas del pedido
+            const activeItems = PRODUCTS.filter(p => (cart[p.id] || 0) > 0);
+            let whatsappItemsText = "";
+            let thankYouItemsHTML = "";
+
+            activeItems.forEach(item => {
+                const qty = cart[item.id];
+                const sub = item.price * qty;
+                whatsappItemsText += `▪ *${qty}x ${item.name}* (${item.prepizzasCount * qty} prepizzas) — *${formatARS(sub)}*${item.discountPercent > 0 ? ` _(${item.discountPercent}% OFF)_` : ''}\n`;
+                thankYouItemsHTML += `
+                    <div class="flex justify-between">
+                        <span><strong>${qty}x</strong> ${item.name}</span>
+                        <span class="font-bold text-chocolate">${formatARS(sub)}</span>
+                    </div>
+                `;
+            });
+
+            // Mensaje formateado para WhatsApp de La Herencia
+            let waMessage = `🍕 *NUEVO PEDIDO - LA HERENCIA* ❤️\n`;
+            waMessage += `_Recetas de Familia_\n\n`;
+            waMessage += `👤 *Cliente:* ${name}\n`;
+            waMessage += `📦 *Modalidad:* ${deliveryType}\n`;
+            if (deliveryType === "Envío a domicilio" && address) {
+                waMessage += `📍 *Dirección:* ${address}\n`;
+            }
+            waMessage += `💳 *Forma de pago:* ${paymentMethod}\n`;
+            if (notes) {
+                waMessage += `📝 *Notas:* ${notes}\n`;
+            }
+            waMessage += `\n🛒 *DETALLE DEL PEDIDO:*\n`;
+            waMessage += whatsappItemsText;
+            waMessage += `\n🍕 *Total Prepizzas:* ${totals.totalPrepizzas} unidades\n`;
+            waMessage += `💰 *TOTAL A PAGAR: ${formatARS(totals.totalPrice)}*\n\n`;
+            waMessage += `¡Muchas gracias! Quedo a la espera de la confirmación 🙌`;
+
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+            // Poblar Pantalla de Agradecimiento
+            document.getElementById("ty-customer-name").textContent = name;
+            document.getElementById("ty-order-items").innerHTML = thankYouItemsHTML;
+            document.getElementById("ty-order-total").textContent = formatARS(totals.totalPrice);
+            document.getElementById("ty-delivery-info").textContent =
+                `${deliveryType}${deliveryType === 'Envío a domicilio' ? ' (' + address + ')' : ''} • Pago: ${paymentMethod}`;
+            document.getElementById("ty-whatsapp-link").href = whatsappURL;
+
+            const tySavingsBanner = document.getElementById("ty-savings-banner");
+            if (totals.hasPromoCombo) {
+                tySavingsBanner.classList.remove("hidden");
+                document.getElementById("ty-savings-amount").textContent = `Aprovechaste nuestros combos con hasta ${totals.maxDiscountPercent}% OFF`;
+            } else {
+                tySavingsBanner.classList.add("hidden");
+            }
+
+            // Cerrar carrito, mostrar pantalla de agradecimiento y lanzar confeti festivo
+            closeCartDrawer();
+            document.getElementById("thank-you-modal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#8B1E1E', '#F5B82E', '#3E1F0D', '#25D366']
+                });
+            }
+
+            // Intentar abrir WhatsApp automáticamente en una pestaña nueva
+            window.open(whatsappURL, "_blank", "noopener,noreferrer");
+        }
+
+        function resetAndCloseThankYou() {
+            cart = {
+                "pack-3": 0,
+                "pack-2": 0,
+                "pack-10": 0,
+                "unidad-1": 0
+            };
+            document.getElementById("thank-you-modal").classList.add("hidden");
+            document.body.style.overflow = "";
+            updateAllUI();
+        }
+
+        // Toast helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-text").textContent = message;
+            toast.classList.remove("opacity-0", "-translate-y-2");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "-translate-y-2");
+            }, 2400);
+        }
+
+        // Inicializar aplicación
+        document.addEventListener("DOMContentLoaded", () => {
+            // Aplicar imágenes configuradas al inicio del archivo
+            const logoImg = document.getElementById("brand-logo-img");
+            if (logoImg && BRAND_IMAGES.logo) {
+                logoImg.src = BRAND_IMAGES.logo;
+            }
+            const heroImg = document.getElementById("hero-showcase-img");
+            if (heroImg && BRAND_IMAGES.heroDestacada) {
+                heroImg.src = BRAND_IMAGES.heroDestacada;
+            }
+
+            // Renderizar respaldo SVG del hero por si la imagen local es bloqueada por el navegador
+            const heroFallback = document.querySelector('[data-fallback-hero="true"]');
+            if (heroFallback) {
+                heroFallback.innerHTML = renderPrepizzaIllustration(4);
+            }
+            updateAllUI();
+        });
+    </script>
+</body>
+</html>
